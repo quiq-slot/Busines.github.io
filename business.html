@@ -7,7 +7,23 @@
 :root{--theme:rgba(238,248,233,.88)}
 *{box-sizing:border-box}body{margin:0;font-family:Arial;background:linear-gradient(var(--theme),var(--theme)),url('blank_doodle.png') center/cover fixed}
 .page{display:none;padding:10px 14px 72px;min-height:100vh}.active{display:block}
-#login{background:url('login_logo.png') top center/cover no-repeat;padding:385px 22px 24px}
+#login{background:url('login_logo.png') top center/cover no-repeat;padding:300px 18px 24px;color:#000}
+#login .box{background:rgba(255,255,255,.94);border:1px solid #ddd;border-radius:14px;padding:13px 14px;color:#000;margin:0 0 12px}
+#login input{color:#000;font-size:15px;margin:0}
+#login input::placeholder{color:#888;font-weight:600}
+#login button{background:#000;color:#fff;border-radius:14px;padding:14px;font-size:15px;margin-top:2px}
+#login .otpRow{align-items:stretch}
+#login .otpRow .box{margin:0}
+#login .otpRow button{margin:0;padding:0 8px;font-size:13px}
+#login .link{background:none;color:#000;border-radius:0;padding:10px;font-size:14px}
+#login .msg{color:#000}
+body.dark #login{color:#000}
+body.dark #login .box{background:rgba(255,255,255,.94);border-color:#ddd;color:#000}
+body.dark #login input{color:#000}
+body.dark #login input::placeholder{color:#888}
+body.dark #login button{background:#000;color:#fff}
+body.dark #login .link{background:none;color:#000}
+body.dark #login .msg{color:#000}
 #home{background:linear-gradient(var(--theme),var(--theme)),url('bg_new.png') center/cover}
 #profile{background:linear-gradient(var(--theme),var(--theme)),url('profile_doodle.png') center/cover}
 #bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:none;padding:5px;gap:4px;z-index:9;border-top:2px solid #000}
@@ -36,7 +52,7 @@ h1,h2{text-align:center;margin:5px 0;font-size:17px}
 input,select,textarea{width:100%;border:0;background:transparent;font-size:14px;font-weight:800;outline:0;margin-top:2px}
 button{width:100%;background:#000;color:#fff;border:0;border-radius:30px;padding:11px;font-weight:bold;margin-top:9px}
 .link{background:none;color:#000;text-decoration:underline}.msg{text-align:center;font-weight:bold;margin-top:9px}
-.redMsg{color:#d93636;font-weight:800;font-size:11px;margin-top:2px;min-height:13px}
+.redMsg{color:#d93636;font-weight:800;font-size:11px;margin-top:2px;min-height:0}
 .otpRow{display:flex;gap:7px;align-items:flex-end}
 .otpRow .box{margin:5px 0}
 .otpNum{flex:1.25}.otpCode{flex:.85}
@@ -158,14 +174,14 @@ body.dark .themeGrid button{border-color:#666}
 <button onclick="openTheme()">Appearance</button></div>
 
 <div id="login" class="page active">
-<div class="box">Shop ID<input id="lId" placeholder="Example: Q32P089" oninput="checkIdCase()"><div class="redMsg" id="idRed"></div></div>
-<div class="box">Shop Name<input id="lBiz" placeholder="example: pride tailor" oninput="checkNameCase()"><div class="redMsg" id="nameRed"></div></div>
+<div class="box"><input id="lId" placeholder="Shop ID" oninput="checkIdCase()"><div class="redMsg" id="idRed"></div></div>
+<div class="box"><input id="lBiz" placeholder="Shop Name" oninput="checkNameCase()"><div class="redMsg" id="nameRed"></div></div>
 <div class="otpRow">
-<div class="box otpNum">Shop Number<input id="lMob" maxlength="10" inputmode="tel" placeholder="10 digit"></div>
-<div class="box otpCode">OTP<input id="otp" maxlength="6" inputmode="numeric" placeholder="OTP"></div>
+<div class="box otpNum"><input id="lMob" maxlength="10" inputmode="tel" placeholder="Shop Number"></div>
+<div class="box otpCode"><input id="otp" maxlength="6" inputmode="numeric" placeholder="OTP"></div>
 <button onclick="sendOtp()">Send OTP</button>
 </div>
-<button onclick="login()">Login</button><div class="msg" id="lMsg"></div>
+<button onclick="login()" style="margin-top:12px">Login</button><div class="msg" id="lMsg"></div>
 <button class="link" onclick="show('new')">New User? Click here</button></div>
 
 <div id="new" class="page"><div class="brand">Quiq <span>Slot</span></div><h1>New User</h1>
